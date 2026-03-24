@@ -172,3 +172,24 @@ BEGIN
 
 END;
 $$;
+
+--- Questão 1.4 com Case ---
+
+DO $$
+DECLARE
+    valor_compra INT := valor_aleatorio_entre(1, 100);
+    valor_venda INT;
+BEGIN
+
+    CASE
+        WHEN valor_compra < 20 THEN
+            valor_venda := valor_compra + (valor_compra * 0.45);
+        ELSE
+            valor_venda := valor_compra + (valor_compra * 0.30);
+    END CASE;
+
+    RAISE NOTICE 'Valor de compra: R$ %', valor_compra;
+    RAISE NOTICE 'Valor de venda: R$ %', valor_venda;
+
+END;
+$$;
