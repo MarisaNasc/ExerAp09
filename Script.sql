@@ -77,3 +77,78 @@ BEGIN
 
 END;
 $$;
+
+
+--- Questão 1.3 ---
+--- Estrutura com IF
+
+DO $$
+DECLARE
+    op INTEGER := valor_aleatorio_entre(1, 4);
+    n1 INTEGER := valor_aleatorio_entre(1, 100);
+    n2 INTEGER := valor_aleatorio_entre(1, 100);
+    resultado NUMERIC;
+BEGIN    
+
+    RAISE NOTICE 'Operação escolhida: %', op;
+
+    IF op = 1 THEN
+        resultado := n1 + n2;
+        RAISE NOTICE '% + % = %', n1, n2, resultado;
+
+    ELSIF op = 2 THEN
+        resultado := n1 - n2;
+        RAISE NOTICE '% - % = %', n1, n2, resultado;
+
+    ELSIF op = 3 THEN
+        resultado := n1 * n2;
+        RAISE NOTICE '% * % = %', n1, n2, resultado;
+
+    ELSIF op = 4 THEN
+        IF n2 <> 0 THEN
+            resultado := n1 / n2;
+            RAISE NOTICE '% / % = %', n1, n2, resultado;
+        ELSE
+            RAISE NOTICE 'Divisão por zero!';
+        END IF;
+    END IF;
+
+END;
+$$;
+
+--- Questão 1.3 com Case ---
+DO $$
+DECLARE
+    op INTEGER := valor_aleatorio_entre(1, 4);
+    n1 INTEGER := valor_aleatorio_entre(1, 10);
+    n2 INTEGER := valor_aleatorio_entre(1, 10);
+    resultado NUMERIC;
+BEGIN    
+
+    RAISE NOTICE 'Operação escolhida: %', op;
+
+    CASE op
+        WHEN 1 THEN
+            resultado := n1 + n2;
+            RAISE NOTICE '% + % = %', n1, n2, resultado;
+
+        WHEN 2 THEN
+            resultado := n1 - n2;
+            RAISE NOTICE '% - % = %', n1, n2, resultado;
+
+        WHEN 3 THEN
+            resultado := n1 * n2;
+            RAISE NOTICE '% * % = %', n1, n2, resultado;
+
+        WHEN 4 THEN
+            CASE
+                WHEN n2 <> 0 THEN
+                    resultado := n1 / n2;
+                    RAISE NOTICE '% / % = %', n1, n2, resultado;
+                ELSE
+                    RAISE NOTICE 'Divisão por zero!';
+            END CASE;
+    END CASE;
+
+END;
+$$;
